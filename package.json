@@ -1,0 +1,71 @@
+{
+  "name": "prettier-plugin-typograf",
+  "version": "0.1.0",
+  "description": "A Prettier plugin for Markdown and plain-text typography, powered by Typograf.",
+  "type": "module",
+  "license": "MIT",
+  "author": "omelniz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omelniz/prettier-plugin-typograf.git"
+  },
+  "homepage": "https://github.com/omelniz/prettier-plugin-typograf#readme",
+  "bugs": "https://github.com/omelniz/prettier-plugin-typograf/issues",
+  "keywords": [
+    "prettier",
+    "prettier-plugin",
+    "typograf",
+    "typography",
+    "markdown",
+    "plaintext",
+    "russian"
+  ],
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "test:package": "npm run build && node scripts/test-package.mjs",
+    "pretest": "npm run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run format:check && npm test && publint",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "prettier": "^3.7.0"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^22.20.7",
+    "prettier": "^3.10.1",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.7",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "parse5": "^7.3.0",
+    "typograf": "^7.9.1"
+  }
+}
