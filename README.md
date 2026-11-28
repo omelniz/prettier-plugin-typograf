@@ -15,13 +15,13 @@ The space before the em dash in this example is a non-breaking space (U+00A0).
 
 Requires **Node.js 22.18+** and **Prettier 3.7+ within major version 3**. This package is ESM.
 
-Once version 0.1.0 is published to npm:
+Install the plugin and Prettier:
 
 ```sh
 npm install --save-dev prettier prettier-plugin-typograf
 ```
 
-Alternatively, after the source is pushed and the release tag exists:
+Alternatively, install a tagged release directly from GitHub:
 
 ```sh
 npm install --save-dev prettier github:omelniz/prettier-plugin-typograf#v0.1.0

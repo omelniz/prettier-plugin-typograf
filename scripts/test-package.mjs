@@ -25,17 +25,25 @@ const npm = (args, cwd) =>
   exec("npm", args, { cwd, maxBuffer: 4 * 1024 * 1024 });
 
 try {
-  const packed = await npm(
-    ["pack", "--json", "--ignore-scripts", "--pack-destination", directory],
+  await npm(
+    ["pack", "--ignore-scripts", "--pack-destination", directory],
     root,
   );
-  const metadata = JSON.parse(packed.stdout);
-  const archive = Array.isArray(metadata)
-    ? metadata[0]
-    : (metadata[packageJson.name] ?? metadata);
-  assert.ok(archive.files.some(({ path }) => path === "dist/index.mjs"));
-  assert.ok(archive.files.some(({ path }) => path === "dist/index.d.mts"));
-  for (const { path } of archive.files) {
+  // npm versions differ in their JSON shape and whether prepare logs are
+  // included in stdout. Inspect the actual archive instead of parsing logs.
+  const archives = (await readdir(directory)).filter((name) =>
+    name.endsWith(".tgz"),
+  );
+  assert.equal(archives.length, 1);
+  const archive = join(directory, archives[0]);
+  const listing = await exec("tar", ["-tzf", archive]);
+  const files = listing.stdout
+    .trim()
+    .split(/\r?\n/)
+    .map((path) => path.replace(/^package\//, ""));
+  assert.ok(files.includes("dist/index.mjs"));
+  assert.ok(files.includes("dist/index.d.mts"));
+  for (const path of files) {
     assert.match(path, /^(?:dist\/|README\.md$|LICENSE$|package\.json$)/);
   }
 
@@ -147,7 +155,7 @@ export default { plugins: [plugin], typografLocale: ['ru'], typografHtmlEntityTy
     );
   }
 
-  await verify(join(directory, archive.filename), "tarball");
+  await verify(archive, "tarball");
 
   const gitSource = join(directory, "git-source");
   await mkdir(gitSource);
