@@ -1,3 +1,5 @@
+![Typograf — Prettier plugin](https://raw.githubusercontent.com/omelniz/prettier-plugin-typograf/main/assets/logo.png)
+
 # prettier-plugin-typograf
 
 A Prettier plugin that improves typography in **Markdown and plain text**, powered by [Typograf](https://github.com/typograf/typograf).
